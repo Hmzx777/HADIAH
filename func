@@ -1,0 +1,20 @@
+async function Fcnew(target) {
+  try {
+    await prim.relayMessage(target, {
+      sendPaymentMessage: {
+        contextInfo: {
+          forwardedNewsletterMessageInfo: {
+            newsletterJid: "1@newsletter"
+          }
+        }
+      }
+    }, {
+      participant: { jid: target }
+    });
+    
+    console.log(" sent");
+
+  } catch (err) {
+    console.error(" Error:", err.message);
+  }
+}
